@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdallah Tarek - Professional Portfolio</title>
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary-color: #1a202c;
+            --secondary-color: #2b6cb0;
+            --accent-color: #3182ce;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .header-text h1 {
+            font-size: 2.2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            color: #cbd5e0;
+            font-size: 1.1rem;
+        }
+
+        .academic-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* Profile & Objective Section */
+        .profile-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .profile-img-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--secondary-color);
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-bio {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .profile-bio h2 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Generic Section Styling */
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skills-category {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skills-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .skills-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Network Protocol Table Design */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .network-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .network-table th, .network-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .network-table th {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            font-weight: bold;
+            width: 25%;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            background-color: var(--bg-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .project-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .academic-info {
+                width: 100%;
+                text-align: center;
+                border-left: none;
+                border-top: 4px solid var(--accent-color);
+            }
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="header-text">
+                <h1>Abdallah Tarek Mohamed</h1>
+                <p>Computer Science Student & System Developer</p>
+            </div>
+            <div class="academic-info">
+                Faculty of Computers & Information<br>
+                Academic ID: 250900112
+            </div>
+        </header>
+
+        <div class="main-grid">
+            
+            <div class="profile-card">
+                <div class="profile-img-container">
+                    <img src="profile.jpg" alt="Abdallah Tarek Mohamed Image Placeholder">
+                </div>
+                <div class="profile-bio">
+                    <h2>Professional Summary</h2>
+                    <p>Driven Computer Science student dedicated to mastering software compilation, backend architectural design, and network protocol deployment. Pragmatic programmer focused on applying rigorous logical models to design scalable, secure, and optimized system interfaces.</p>
+                </div>
+            </div>
+
+            <section>
+                <h2 class="section-title">Technical Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skills-category">
+                        <h3>Programming Languages</h3>
+                        <ul class="skills-list">
+                            <li>C++ (Object-Oriented Programming)</li>
+                            <li>HTML5 / CSS3</li>
+                            <li>SQL Database Structuring</li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>Core Concepts</h3>
+                        <ul class="skills-list">
+                            <li>Data Structures & Algorithms</li>
+                            <li>Digital Logic & System Architecture</li>
+                            <li>Network Subnetting & Socket Management</li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>Tools & Architectures</h3>
+                        <ul class="skills-list">
+                            <li>Git / GitHub Version Control</li>
+                            <li>UNIX / Linux Command Line Basics</li>
+                            <li>TCP/IP Reference Model Configuration</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Network Protocols Analysis</h2>
+                <p style="margin-bottom: 15px; color: var(--text-color);">Analytical taxonomy of foundational architectural protocols managing contemporary distributed web spaces:</p>
+                <div class="table-responsive">
+                    <table class="network-table">
+                        <thead>
+                            <tr>
+                                <th>Protocol / Domain</th>
+                                <th>Technical Description & Functionality</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>IP Addressing</td>
+                                <td><strong>Internet Protocol (IP):</strong> Structural numeric mapping for node identification. <strong>IPv4</strong> handles 32-bit addresses, whereas <strong>IPv6</strong> leverages 128-bit fields to scale cloud infrastructures natively.</td>
+                            </tr>
+                            <tr>
+                                <td>TCP / IP Suite</td>
+                                <td><strong>Transmission Control Protocol:</strong> Core transport layer engine guaranteeing sequential packet reconstruction, congestion management, and end-to-end data integrity validation.</td>
+                            </tr>
+                            <tr>
+                                <td>HTTP / HTTPS</td>
+                                <td><strong>Hypertext Transfer Protocol (Secure):</strong> Application standard for semantic asset delivery. HTTPS utilizes cryptographically verified <strong>SSL/TLS</strong> pipes to eliminate injection attacks.</td>
+                            </tr>
+                            <tr>
+                                <td>FTP</td>
+                                <td><strong>File Transfer Protocol:</strong> Asymmetric protocol layer configured explicitly over distinct command and data pathways to orchestrate file system tasks across nodes reliably.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Engineering Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>1. Multi-Base Logic Transition System</h3>
+                        <p>Developed an algorithmic engine in C++ executing conversions between Binary, Octal, Decimal, and Hexadecimal domains using structural iterative mathematical proofs.</p>
+                        <span class="project-tag">C++ Engine</span>
+                    </div>
+                    <div class="project-card">
+                        <h3>2. Professional Hosted Portfolio</h3>
+                        <p>Designed and built a semantic full-responsive web shell hosted via GitHub automation pipelines to document code executions, core stack proficiencies, and coursework deliverables.</p>
+                        <span class="project-tag">HTML5 / CSS3 / Git</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Abdallah Tarek Mohamed | Faculty of Computers and Information Sciences | ID: 250900112</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
